@@ -47,8 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // 2. Listen for messages from iframe
     window.addEventListener('message', (event) => {
-        // Check origin for security
-        if (event.origin !== 'https://websim.ai') return;
+        // Origin check removed - accepting messages from any origin
         
         console.log('Message from iframe:', event.data);
         
