@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
         iframe.contentWindow.postMessage({
             type: 'message',
             text: messageText
-        }, 'https://websim.ai');
+        }, '*');  // Changed target origin to '*' to allow cross-origin communication
         
         // Add message to history
         addMessage(`You: ${messageText}`, 'sent');
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
             iframe.contentWindow.postMessage({
                 type: 'response',
                 text: 'Message received by parent: ' + event.data.text
-            }, 'https://websim.ai');
+            }, '*');  // Changed target origin to '*'
         } else if (event.data.type === 'response') {
             addMessage(`Iframe response: ${event.data.text}`, 'received');
         }
