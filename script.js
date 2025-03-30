@@ -28,9 +28,9 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Send message to iframe
         iframe.contentWindow.postMessage({
-            type: 'message',
+            type: 'response',
             text: messageText
-        }, '*');  // Changed target origin to '*' to allow cross-origin communication
+        }, 'https://websim.ai');
         
         // Add message to history
         addMessage(`You: ${messageText}`, 'sent');
@@ -47,19 +47,14 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // 2. Listen for messages from iframe
     window.addEventListener('message', (event) => {
-        // Origin check removed - accepting messages from any origin
+        // Check origin for security
+        if (event.origin !== 'https://websim.ai') return;
         
         console.log('Message from iframe:', event.data);
         
         // Handle different message types
         if (event.data.type === 'message') {
             addMessage(`Iframe: ${event.data.text}`, 'received');
-            
-            // Send response back
-            iframe.contentWindow.postMessage({
-                type: 'response',
-                text: 'Message received by parent: ' + event.data.text
-            }, '*');  // Changed target origin to '*'
         } else if (event.data.type === 'response') {
             addMessage(`Iframe response: ${event.data.text}`, 'received');
         }
